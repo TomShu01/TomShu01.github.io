@@ -1,0 +1,5 @@
+{{- .Page.Store.Set "math" true -}}
+{{- $o := dict "displayMode" (eq .Type "block") "output" "htmlAndMathml" -}}
+{{- with try (transform.ToMath .Inner $o) -}}
+  {{- with .Err }}{{ errorf "Maths error in %s: %s" $.Position . }}{{ else }}{{ .Value }}{{ end -}}
+{{- end -}}

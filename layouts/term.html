@@ -1,0 +1,7 @@
+{{ define "main" }}
+<header class="listhead">
+  <h1>{{ .LinkTitle | humanize }}</h1>
+  <div class="lede"><p>Everything on this topic.</p></div>
+</header>
+<section class="block" aria-label="{{ .LinkTitle }}">{{ partial "listing.html" (dict "pages" .Pages "view" "list") }}</section>
+{{ end }}

@@ -1,0 +1,21 @@
+<header class="top">
+  <a class="brand" href="{{ site.Home.RelPermalink }}">{{ partial "tiles.html" (dict "seed" "tom" "cols" 2 "rows" 2) }}{{ site.Title }}</a>
+  <nav aria-label="Main">
+    {{- $here := . -}}
+    {{- /* Every folder in content/ and every page directly in content/ shows up here. */ -}}
+    {{- range (site.Home.Sections | union site.Home.RegularPages).ByWeight -}}
+      {{- if and (ne .Params.nav false) (or .IsPage .RegularPagesRecursive) }}
+    <a href="{{ .RelPermalink }}"{{ if or (eq . $here) (.IsAncestor $here) }} aria-current="{{ if eq . $here }}page{{ else }}true{{ end }}"{{ end }}>{{ .LinkTitle }}</a>
+      {{- end -}}
+    {{- end }}
+  </nav>
+  <div class="tools">
+    <button type="button" id="search-open" aria-label="Search" title="Search ( / )"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+    <button type="button" id="theme" aria-label="Switch between light and dark" title="Light / dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+<dialog id="search" aria-label="Search" data-index="{{ "index.json" | relURL }}">
+  <input type="search" placeholder="Search everything" aria-label="Search everything" autocomplete="off">
+  <ul></ul>
+  <p role="status"></p>
+</dialog>

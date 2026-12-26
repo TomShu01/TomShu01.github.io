@@ -1,0 +1,33 @@
+{{- /*
+  Smith–Truchet tiles, generated at build time. The same seed always gives the same picture.
+  The corner shapes overlap their neighbours by 0.3 so no hairlines show between tiles.
+  dict: seed, cols, rows, live (true = both orientations are drawn so JS can flip a tile)
+*/ -}}
+{{- $cols := .cols -}}{{- $rows := .rows -}}{{- $live := .live -}}
+{{- $n := mul (add $cols 1) (add $rows 1) -}}
+{{- $bits := sha256 $.seed -}}
+{{- range $i := seq (div $n 32) }}{{ $bits = print $bits (sha256 (print $.seed $i)) }}{{ end -}}
+<svg class="tiles" viewBox="0 0 {{ mul $cols 20 }} {{ mul $rows 20 }}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+{{- range $y := seq 0 (sub $rows 1) -}}
+  {{- range $x := seq 0 (sub $cols 1) -}}
+    {{- $p := mod (add $x $y) 2 -}}{{- $q := sub 1 $p -}}
+    {{- $flip := in "89abcdef" (substr $bits (add (mul $y $cols) $x) 1) -}}
+<g transform="translate({{ mul $x 20 }} {{ mul $y 20 }})"{{ if $live }} class="tile{{ if $flip }} on{{ end }}"{{ end }}>
+    {{- if or $live (not $flip) -}}
+<g><rect class="c{{ $q }}" width="20" height="20"/><path class="c{{ $p }}" d="M-.3-.3H10V0A10 10 0 0 1 0 10H-.3zM20.3 20.3H10V20A10 10 0 0 1 20 10H20.3z"/></g>
+    {{- end -}}
+    {{- if or $live $flip -}}
+<g class="b"><rect class="c{{ $p }}" width="20" height="20"/><path class="c{{ $q }}" d="M20.3-.3V10H20A10 10 0 0 1 10 0V-.3zM-.3 20.3V10H0A10 10 0 0 1 10 20V20.3z"/></g>
+    {{- end -}}
+</g>
+  {{- end -}}
+{{- end -}}
+{{- if gt $cols 2 -}}
+  {{- range $y := seq 0 $rows -}}{{- range $x := seq 0 $cols -}}
+    {{- if in "012" (substr $bits (sub (len $bits) (add (mul $y (add $cols 1)) $x 1)) 1) -}}
+<circle class="c2" cx="{{ mul $x 20 }}" cy="{{ mul $y 20 }}" r="4.5"/>
+    {{- end -}}
+  {{- end -}}{{- end -}}
+{{- end -}}
+</svg>
+{{- /**/ -}}

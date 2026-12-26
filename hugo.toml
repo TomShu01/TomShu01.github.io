@@ -1,0 +1,53 @@
+baseURL = "https://tomshu01.github.io/"
+languageCode = "en"
+title = "Tom Shu"
+enableRobotsTXT = true
+disableKinds = ["taxonomy"]        # topics are listed on the homepage instead
+summaryLength = 30
+
+[params]
+  description = "The personal site of Tom Shu."   # shown in search results and link previews
+
+  # Links in the footer and at the top of the homepage. Add, remove or reorder freely.
+  [[params.links]]
+    name = "GitHub"
+    url = "https://github.com/TomShu01"
+  # [[params.links]]
+  #   name = "LinkedIn"
+  #   url = "https://www.linkedin.com/in/..."
+  # [[params.links]]
+  #   name = "Email"
+  #   url = "mailto:..."
+
+  # Optional: fix the colour of a topic (green, blue, plum, orange).
+  # Topics not listed here get a colour automatically.
+  [params.topicColors]
+    maths = "blue"
+    writing = "plum"
+    web = "orange"
+
+[taxonomies]
+  topic = "topics"
+
+[related]                          # how "Read next" picks pages
+  includeNewer = true
+  threshold = 10
+  [[related.indices]]
+    name = "topics"
+    weight = 100
+
+[outputs]
+  home = ["html", "rss", "json"]   # the json file powers search
+
+[markup.goldmark.renderer]
+  unsafe = true                    # allows raw HTML inside .md files
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [['$$', '$$'], ['\[', '\]']]
+    inline = [['\(', '\)']]
+[markup.highlight]
+  noClasses = false
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3

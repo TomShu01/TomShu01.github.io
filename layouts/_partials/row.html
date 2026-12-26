@@ -1,0 +1,8 @@
+<article class="row {{ partial "color.html" . }}">
+  <div class="art">{{ partial "tiles.html" (dict "seed" .RelPermalink "cols" 4 "rows" 4) }}</div>
+  <div class="body">
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p>{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 160 }}{{ end }}</p>
+    {{ partial "meta.html" . }}
+  </div>
+</article>

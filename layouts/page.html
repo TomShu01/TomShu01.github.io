@@ -1,0 +1,21 @@
+{{ define "main" }}
+<article class="post {{ partial "color.html" . }}">
+  <div class="banner">{{ partial "tiles.html" (dict "seed" .RelPermalink "cols" 24 "rows" 3) }}</div>
+  <header>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="standfirst">{{ . }}</p>{{ end }}
+    {{ if .Date.IsZero | not }}{{ partial "meta.html" . }}{{ end }}
+    {{ with .Params.link }}<p><a class="button" href="{{ . }}">{{ $.Params.linkText | default "Visit the project" }}</a></p>{{ end }}
+  </header>
+  {{ if and (ne .Params.toc false) (ge (len (findRE `<h2` .Content)) 3) }}
+  <aside class="toc"><nav aria-label="On this page"><p>On this page</p>{{ .TableOfContents }}</nav></aside>
+  {{ end }}
+  <div class="prose">{{ .Content }}</div>
+  {{ if .CurrentSection.IsHome | not }}
+  {{ $related := first 2 (site.RegularPages.Related .) }}
+  {{ with $related }}
+  <aside class="more"><h2>Read next</h2><div class="rows">{{ range . }}{{ partial "row.html" . }}{{ end }}</div></aside>
+  {{ end }}
+  {{ end }}
+</article>
+{{ end }}

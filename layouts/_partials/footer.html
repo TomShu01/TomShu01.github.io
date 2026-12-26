@@ -1,0 +1,4 @@
+<footer class="foot">
+  <p>© {{ now.Year }} {{ site.Title }}</p>
+  <p class="links">{{ range site.Params.links }}<a href="{{ .url | safeURL }}" rel="me">{{ .name }}</a>{{ end }}<a href="{{ "index.xml" | relURL }}">RSS</a></p>
+</footer>

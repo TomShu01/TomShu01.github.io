@@ -1,0 +1,8 @@
+{{- /* A page's colour: its own `color:`, else its first topic's colour, else one derived from its section. */ -}}
+{{- $c := .Params.color -}}
+{{- if not $c -}}
+  {{- $key := .Section -}}
+  {{- with .Params.topics }}{{ $key = index . 0 }}{{ end -}}
+  {{- $c = partial "topic-color.html" $key -}}
+{{- end -}}
+{{- return $c -}}

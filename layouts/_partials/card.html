@@ -1,0 +1,9 @@
+{{- $p := .page -}}
+<article class="card {{ partial "color.html" $p }}{{ with .class }} {{ . }}{{ end }}">
+  <div class="art">{{ partial "tiles.html" (dict "seed" $p.RelPermalink "cols" 8 "rows" 4) }}</div>
+  <div class="body">
+    <h3><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+    <p>{{ with $p.Description }}{{ . }}{{ else }}{{ $p.Summary | plainify | truncate 160 }}{{ end }}</p>
+    {{ partial "meta.html" $p }}
+  </div>
+</article>

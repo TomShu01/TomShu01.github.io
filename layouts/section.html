@@ -1,0 +1,7 @@
+{{ define "main" }}
+<header class="listhead">
+  <h1>{{ .Title }}</h1>
+  <div class="lede">{{ .Content }}</div>
+</header>
+<section class="block" aria-label="{{ .Title }}">{{ partial "listing.html" (dict "pages" .RegularPagesRecursive "view" .Params.view) }}</section>
+{{ end }}

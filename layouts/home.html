@@ -1,0 +1,41 @@
+{{ define "main" }}
+<section class="hero green">
+  <div class="intro">
+    <h1>{{ .Title }}</h1>
+    <div class="lede">{{ .Content }}</div>
+    <p class="links">{{ range site.Params.links }}<a href="{{ .url | safeURL }}" rel="me">{{ .name }}</a>{{ end }}</p>
+  </div>
+  <div class="art" id="play">{{ partial "tiles.html" (dict "seed" (.Params.pattern | default site.Title) "cols" 9 "rows" 8 "live" true) }}</div>
+</section>
+
+{{ $featured := first 3 (where site.RegularPages "Params.featured" true) }}
+{{ with $featured }}
+<section class="block">
+  <h2>Start here</h2>
+  <div class="cards feature n{{ len . }}">{{ range . }}{{ partial "card.html" (dict "page" .) }}{{ end }}</div>
+</section>
+{{ end }}
+
+{{ range .Sections.ByWeight }}
+  {{ $all := .RegularPagesRecursive }}
+  {{ $pages := first (.Params.homeCount | default 4) ($all | complement $featured) }}
+  {{ if $pages }}
+<section class="block">
+  <div class="blockhead">
+    <h2>{{ .Title }}</h2>
+    <a href="{{ .RelPermalink }}">See all {{ len $all }}<span class="sr"> in {{ .Title }}</span></a>
+  </div>
+  {{ partial "listing.html" (dict "pages" $pages "view" .Params.view) }}
+</section>
+  {{ end }}
+{{ end }}
+
+{{ with site.Taxonomies.topics }}
+<section class="block">
+  <h2>Browse by topic</h2>
+  <ul class="topics">
+    {{ range .ByCount }}<li><a class="{{ partial "topic-color.html" .Page.LinkTitle }}" href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle | humanize }} <span>{{ .Count }}</span></a></li>{{ end }}
+  </ul>
+</section>
+{{ end }}
+{{ end }}
