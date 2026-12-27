@@ -2,7 +2,7 @@
 title: "This website"
 date: 2026-12-26
 description: "A small, fast site written in Markdown that draws its own artwork."
-topics: [web]
+topics: [software]
 link: "https://github.com/TomShu01/TomShu01.github.io"
 linkText: "View the code"
 ---

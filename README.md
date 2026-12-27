@@ -26,7 +26,7 @@ Open <http://localhost:1313>. The page refreshes each time you save a file.
 
 The homepage, menu, topic pages, search and RSS feed update themselves. A post dated in the future stays hidden until the site is next built after that date.
 
-`content/writing/sample-formatting.md` shows how to write maths, code, tables and images.
+`content/writing/sample-formatting.md` shows how to write maths, code, tables and images. It is a draft, so run `hugo server -D` to see it.
 
 ## Colours
 

@@ -2,8 +2,7 @@
 title: "One tile, two ways to turn it"
 date: 2026-12-26
 description: "Every page here has its own pattern. They all come from a single square and a coin flip."
-topics: [maths, web]
-featured: true
+topics: [maths, software]
 ---
 
 The patterns on this site look hand-drawn, but nobody drew them. Each one is built from a single square tile that can sit in one of two positions.

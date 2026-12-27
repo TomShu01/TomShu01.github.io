@@ -1,6 +1,6 @@
 {{- /* dict: pages, view ("cards" or "list") */ -}}
 {{- if eq .view "cards" }}
-<div class="cards">{{ range .pages }}{{ partial "card.html" (dict "page" .) }}{{ end }}</div>
+<div class="cards{{ if eq (len .pages) 1 }} feature n1{{ end }}">{{ range .pages }}{{ partial "card.html" (dict "page" .) }}{{ end }}</div>
 {{- else }}
 <div class="rows">{{ range .pages }}{{ partial "row.html" . }}{{ end }}</div>
 {{- end }}

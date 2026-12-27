@@ -1,20 +1,23 @@
 ---
 title: "About"
-description: "[Replace me: the one-line version of who you are.]"
+description: "Aspiring philosopher, in the Greek sense."
 weight: 90
+toc: false
 ---
 
-[Replace me: a short paragraph in the first person. What you work on now, and why it interests you.]
+## What I work with
 
-## What I’m doing now
+My work sits between data science and software engineering. I’m drawn to the questions that neither settles alone: which assumptions a system should encode, how much of its uncertainty it should reveal, and when a model has earned the right to act.
 
-- [A current project, course or role]
-- [Something you’re learning]
+Developing agentic AI at Savvier made those questions practical. Economic research at the Bank of Canada makes them rigorous. Economics is candid about how hard causation is to establish, and software is unforgiving of anything left vague. I try to hold my work to both standards.
 
-## Before that
+## Experience
 
-[Replace me: two or three sentences of background. Leave out anything a CV already covers.]
+- **Bank of Canada**, Research Assistant (current)
+- **Savvier AI**, Machine Learning Engineer
 
-## Get in touch
+## Education
 
-[Replace me: how you like to be contacted, and what about.]
+- **University of Waterloo**, Mathematics
+
+<small>Views here are my own, not those of my employers.</small>

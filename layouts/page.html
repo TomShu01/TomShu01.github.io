@@ -12,7 +12,9 @@
   {{ end }}
   <div class="prose">{{ .Content }}</div>
   {{ if .CurrentSection.IsHome | not }}
-  {{ $related := first 2 (site.RegularPages.Related .) }}
+  {{/* Pages sharing a topic come first, then others from the same section. */}}
+  {{ $others := .CurrentSection.RegularPages | complement (slice .) }}
+  {{ $related := first 2 (union (site.RegularPages.Related .) $others) }}
   {{ with $related }}
   <aside class="more"><h2>Read next</h2><div class="rows">{{ range . }}{{ partial "row.html" . }}{{ end }}</div></aside>
   {{ end }}

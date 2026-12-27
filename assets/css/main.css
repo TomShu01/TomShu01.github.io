@@ -54,8 +54,8 @@ a:hover { text-decoration-color: currentColor; }
 
 /* ---- Homepage ---- */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding-top: 1rem; }
-.hero h1 { font-size: clamp(2.75rem, 6.2vw, 5rem); font-weight: 700; line-height: 1; letter-spacing: -.03em; }
-.hero .lede { margin-top: 1.5rem; font-size: 1.25rem; max-width: 34ch; }
+.hero h1 { font-size: clamp(2.5rem, 5.2vw, 4.25rem); font-weight: 700; line-height: 1.02; letter-spacing: -.03em; }
+.hero .lede { margin-top: 1.5rem; font-size: 1.1875rem; line-height: 1.6; max-width: 42ch; }
 .lede p + p { margin-top: .8em; }
 .hero .links { margin-top: 1.75rem; font-family: var(--display); font-weight: 600; }
 .hero .art { height: clamp(22rem, 40vw, 33rem); border-radius: 1.25rem; overflow: hidden; cursor: pointer; }
@@ -127,6 +127,7 @@ a:hover { text-decoration-color: currentColor; }
 .prose { font-size: 1.1875rem; line-height: 1.7; overflow-wrap: break-word; }
 .prose > * + * { margin-top: 1.25em; }
 .prose h2 { font-size: 1.75rem; margin-top: 2em; } .prose h3 { font-size: 1.35rem; margin-top: 1.7em; }
+.prose > :first-child { margin-top: 0; }
 .prose h2 + *, .prose h3 + * { margin-top: .7em; }
 .anchor::after { content: "#"; }
 .anchor { margin-left: .35em; color: var(--soft); text-decoration: none; opacity: 0; } :is(h2, h3, h4):hover .anchor, .anchor:focus { opacity: 1; }
@@ -137,6 +138,13 @@ a:hover { text-decoration-color: currentColor; }
 :root[data-theme=dark] .prose blockquote { background: color-mix(in srgb, var(--t0) 45%, var(--bg)); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .prose blockquote { background: color-mix(in srgb, var(--t0) 45%, var(--bg)); } }
 .prose img { display: block; max-width: 100%; height: auto; border-radius: .75rem; }
+.prose figure { margin-inline: 0; margin-block: 2em; }
+.prose figure svg { display: block; width: 100%; max-width: 34rem; margin-inline: auto; }
+.prose figure rect { stroke: var(--line); stroke-width: .5; }
+.prose figcaption { margin-top: .9rem; font-size: 1rem; line-height: 1.5; color: var(--soft); text-align: center; text-wrap: balance; }
+.lab text { font: 600 15px var(--display); fill: var(--ink); text-anchor: middle; }
+.lab.start text { text-anchor: start; }
+.lab text.on { fill: #fff; } .lab text.dark { fill: #16261f; }
 .prose hr { border: 0; height: 2px; background: var(--line); margin-block: 2.5em; }
 .scroll { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 1.0625rem; }
 th { font-family: var(--display); text-align: left; } th, td { padding: .6rem 1rem .6rem 0; border-bottom: 1px solid var(--line); }

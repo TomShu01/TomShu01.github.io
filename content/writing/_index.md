@@ -5,4 +5,4 @@ view: list        # list or cards
 homeCount: 4      # how many appear on the homepage
 ---
 
-Notes and longer pieces, newest first.
+Mathematics, machine learning, software and the ideas that connect them.

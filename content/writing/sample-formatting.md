@@ -1,8 +1,9 @@
 ---
 title: "Sample: what a page can contain"
 date: 2026-12-20
-description: "A formatting reference. Delete this file when you no longer need it."
-topics: [writing]
+description: "A formatting reference. Kept as a draft, so visitors never see it."
+topics: [software]
+draft: true            # only visible with: hugo server -D
 ---
 
 Open this page’s `.md` file next to the finished page to see how each piece is written.
