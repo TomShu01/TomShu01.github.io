@@ -1,0 +1,18 @@
+<div class="folders">
+{{- range .Sections -}}
+  {{- $notes := partial "wiki/flat.html" . -}}
+  {{- if $notes }}
+  <article class="folder {{ partial "color.html" . }}">
+    <div class="art">{{ partial "tiles.html" (dict "seed" .RelPermalink "cols" 10 "rows" 3) }}</div>
+    <div class="body">
+      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+      {{ with .Description }}<p>{{ . }}</p>{{ end }}
+      <ul>
+        {{ range first 3 $notes }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
+        {{ if gt (len $notes) 3 }}<li><a href="{{ .RelPermalink }}">All {{ len $notes }} notes</a></li>{{ end }}
+      </ul>
+    </div>
+  </article>
+  {{- end -}}
+{{- end }}
+</div>

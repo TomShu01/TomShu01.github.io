@@ -17,6 +17,18 @@
 {{ end }}
 
 {{ range .Sections.ByWeight }}
+  {{ if eq .Params.view "wiki" }}
+    {{ if .RegularPagesRecursive }}
+<section class="block">
+  <div class="blockhead">
+    <h2>{{ .Title }}</h2>
+    <a href="{{ .RelPermalink }}">Open the {{ .Title | lower }}</a>
+  </div>
+  {{ partial "wiki/folders.html" . }}
+</section>
+    {{ end }}
+    {{ continue }}
+  {{ end }}
   {{ $all := .RegularPagesRecursive }}
   {{ $pages := first (.Params.homeCount | default 4) ($all | complement $featured) }}
   {{ if $pages }}
@@ -28,14 +40,5 @@
   {{ partial "listing.html" (dict "pages" $pages "view" .Params.view) }}
 </section>
   {{ end }}
-{{ end }}
-
-{{ with site.Taxonomies.topics }}
-<section class="block">
-  <h2>Browse by topic</h2>
-  <ul class="topics">
-    {{ range .ByCount }}<li><a class="{{ partial "topic-color.html" .Page.LinkTitle }}" href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle | humanize }} <span>{{ .Count }}</span></a></li>{{ end }}
-  </ul>
-</section>
 {{ end }}
 {{ end }}

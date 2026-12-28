@@ -40,3 +40,14 @@ const greet = (name) => `Hello, ${name}`;
 ## Images
 
 Put a picture in `static/images/`, then write `![What the picture shows](/images/name.jpg)`.
+
+## Hidden solutions
+
+Useful for exercises. Leave a blank line after the summary and before the end.
+
+<details>
+<summary>Solution</summary>
+
+Anything can go here, including maths: \(1 + 1 = 2\).
+
+</details>

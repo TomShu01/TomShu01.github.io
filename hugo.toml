@@ -2,7 +2,7 @@ baseURL = "https://tomshu01.github.io/"
 languageCode = "en"
 title = "Tom Shu"
 enableRobotsTXT = true
-disableKinds = ["taxonomy"]        # topics are listed on the homepage instead
+disableKinds = ["taxonomy"]        # no page listing every topic; each topic still has its own page
 summaryLength = 30
 
 [params]

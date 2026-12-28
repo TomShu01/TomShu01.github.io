@@ -59,3 +59,35 @@ dlg.addEventListener("keydown", (e) => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "/" && !e.ctrlKey && !e.metaKey && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); openSearch(); }
 });
+
+// Wiki sidebar: open and close folders, filter by title, and a show/hide button on small screens
+const side = document.getElementById("side");
+if (side) {
+  const nav = side.querySelector("nav"), filter = side.querySelector("input"), none = side.querySelector(".none");
+  const folders = [...side.querySelectorAll(".line button")].map((b) => ({ b, ul: b.closest("li").querySelector("ul") }));
+  const show = ({ b, ul }, open) => { b.setAttribute("aria-expanded", open); ul.hidden = !open; };
+  folders.forEach((f) => f.b.addEventListener("click", () => show(f, f.ul.hidden)));
+
+  const menu = side.querySelector(":scope > button");
+  menu.addEventListener("click", () => menu.setAttribute("aria-expanded", side.classList.toggle("open")));
+
+  let before;
+  filter.addEventListener("input", () => {
+    const q = filter.value.trim().toLowerCase();
+    before ??= folders.map((f) => !f.ul.hidden);
+    const visit = (li, inherited) => {
+      const hit = inherited || li.querySelector("a").textContent.toLowerCase().includes(q);
+      const kids = [...li.querySelectorAll(":scope > ul > li")].map((k) => visit(k, hit));
+      li.hidden = !(hit || kids.includes(true));
+      return !li.hidden;
+    };
+    const any = [...nav.querySelectorAll(":scope > ul > li")].map((li) => visit(li, false)).includes(true);
+    folders.forEach((f, i) => show(f, q ? true : before[i]));
+    if (!q) before = undefined;
+    none.hidden = any;
+  });
+
+  // Keep the current note in view when the list is long
+  const here = nav.querySelector("[aria-current]");
+  if (here && here.offsetTop > nav.clientHeight) nav.scrollTop = here.offsetTop - nav.clientHeight / 2;
+}

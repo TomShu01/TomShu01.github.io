@@ -1,0 +1,1 @@
+<nav class="crumbs" aria-label="Breadcrumb"><ol>{{ range .Ancestors.Reverse }}{{ if not .IsHome }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}{{ end }}</ol></nav>

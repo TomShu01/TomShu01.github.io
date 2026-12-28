@@ -1,6 +1,6 @@
 {{- $out := slice -}}
 {{- range site.RegularPages -}}
-{{- $in := "" }}{{ if .Section }}{{ $in = .CurrentSection.Title }}{{ end -}}
+{{- $in := "" }}{{ if .Section }}{{ $names := slice }}{{ range .Ancestors.Reverse }}{{ if not .IsHome }}{{ $names = $names | append .Title }}{{ end }}{{ end }}{{ $in = delimit $names " › " }}{{ end -}}
 {{- $out = $out | append (dict "title" .Title "url" .RelPermalink "in" $in "desc" .Description "topics" (delimit (.Params.topics | default slice) " ") "text" (.Plain | truncate 4000)) -}}
 {{- end -}}
 {{- $out | jsonify -}}

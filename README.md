@@ -10,27 +10,50 @@ hugo server
 
 Open <http://localhost:1313>. The page refreshes each time you save a file.
 
-## Everyday changes
+## The wiki
 
-| To…                      | Do this |
-| ------------------------ | ------- |
-| Add a post               | `hugo new writing/my-post.md`, then edit the file |
-| Add a project            | `hugo new projects/my-project.md` |
-| Delete something         | Delete its `.md` file |
-| Feature it on the homepage | Set `featured: true` in the file (the newest three are shown) |
-| Hide it for now          | Set `draft: true` (`hugo server -D` still shows it to you) |
+The folders in `content/wiki/` are the left sidebar. Folders can go inside folders, as deep as you like.
+
+```
+content/wiki/
+  mathematics/
+    _index.md                  the folder's title, description, colour and position
+    measure-theory/
+      _index.md
+      what-is-a-measure.md     weight: 1
+      radon-nikodym.md         weight: 2
+  software/
+  blog/
+```
+
+| To… | Do this |
+| --- | --- |
+| Add a note | `hugo new wiki/mathematics/my-note.md`, then edit the file |
+| Move a note | Move the file to another folder (its address changes too) |
+| Add a folder | Create it, and copy an `_index.md` from another folder into it |
+| Put lessons in order | Give them `weight: 1`, `weight: 2` and so on |
+| Delete something | Delete its file or folder |
+
+Notes without a `weight` come after those with one, newest first. Empty folders stay hidden. The sidebar, breadcrumbs, previous/next links, search and homepage update themselves.
+
+`content/wiki/formatting-guide.md` shows how to write maths, code, tables, images and hidden solutions. It is a draft, so run `hugo server -D` to see it.
+
+## Everything else
+
+| To… | Do this |
+| --- | --- |
+| Add a project | `hugo new projects/my-project.md` |
+| Feature a page on the homepage | Set `featured: true` in the file (the newest three are shown) |
+| Hide a page for now | Set `draft: true` (`hugo server -D` still shows it to you) |
 | Change the homepage intro | Edit `content/_index.md` |
-| Add a page to the menu   | Add a file such as `content/reading.md`; `weight` sets its position |
-| Add a new kind of content | Add a folder such as `content/talks/` with an `_index.md` copied from `writing/` |
-| Change your links        | Edit `[[params.links]]` in `hugo.toml` |
+| Add a page to the top menu | Add a file such as `content/reading.md`; `weight` sets its position |
+| Change your links | Edit `[[params.links]]` in `hugo.toml` |
 
-The homepage, menu, topic pages, search and RSS feed update themselves. A post dated in the future stays hidden until the site is next built after that date.
-
-`content/writing/sample-formatting.md` shows how to write maths, code, tables and images. It is a draft, so run `hugo server -D` to see it.
+A page dated in the future stays hidden until the site is next built after that date.
 
 ## Colours
 
-A page takes the colour of its first topic. Choose topic colours in `hugo.toml` under `[params.topicColors]`, or set `color: plum` on a single page. The colours themselves are at the top of `assets/css/main.css`.
+A wiki folder's colour is set in its `_index.md`. Other pages take the colour of their first topic, set in `hugo.toml` under `[params.topicColors]`. Any page can override this with `color: plum`. The colours themselves are at the top of `assets/css/main.css`.
 
 ## Publishing
 

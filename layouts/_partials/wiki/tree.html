@@ -1,0 +1,15 @@
+{{- /* The sidebar. Mirrors the folders in content/wiki/. dict: section, here, depth */ -}}
+{{- $here := .here -}}{{- $depth := .depth -}}
+{{- range .section.Pages -}}
+  {{- if .IsSection -}}
+    {{- if .RegularPagesRecursive -}}
+      {{- $open := or (eq $depth 0) (eq . $here) (.IsAncestor $here) -}}
+<li class="{{ if eq $depth 0 }}{{ partial "color.html" . }}{{ end }}">
+  <div class="line"><a href="{{ .RelPermalink }}"{{ if eq . $here }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a><button type="button" aria-expanded="{{ $open }}" aria-label="Show or hide {{ .LinkTitle }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+  <ul{{ if not $open }} hidden{{ end }}>{{ partial "wiki/tree.html" (dict "section" . "here" $here "depth" (add $depth 1)) }}</ul>
+</li>
+    {{- end -}}
+  {{- else -}}
+<li><a href="{{ .RelPermalink }}"{{ if eq . $here }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a></li>
+  {{- end -}}
+{{- end -}}

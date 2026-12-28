@@ -1,0 +1,25 @@
+{{ define "main" }}
+{{ $isRoot := .Parent.IsHome }}
+<div class="wiki">
+  {{ partial "wiki/sidebar.html" . }}
+  <div class="doc {{ partial "color.html" . }}">
+    {{ if not $isRoot }}{{ partial "wiki/crumbs.html" . }}{{ end }}
+    <header>
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}<p class="standfirst">{{ . }}</p>{{ end }}
+    </header>
+    {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+    {{ if $isRoot }}
+    <div class="wideish">{{ partial "wiki/folders.html" . }}</div>
+    <h2 class="recent">Recently updated</h2>
+    <ul class="contents">{{ range first 5 .RegularPagesRecursive.ByLastmod.Reverse }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a><p>{{ .CurrentSection.Title }}, {{ .Lastmod.Format "2 January 2006" }}</p></li>{{ end }}</ul>
+    {{ else }}
+    <ul class="contents">
+      {{ range .Pages }}{{ $n := len .RegularPagesRecursive }}{{ if or .IsPage $n }}
+      <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ if .IsSection }} <span>{{ $n }} {{ if eq $n 1 }}note{{ else }}notes{{ end }}</span>{{ end }}{{ with .Description }}<p>{{ . }}</p>{{ end }}</li>
+      {{ end }}{{ end }}
+    </ul>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

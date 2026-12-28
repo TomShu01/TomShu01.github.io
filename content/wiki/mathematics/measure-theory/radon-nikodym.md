@@ -4,6 +4,7 @@ date: 2026-12-27
 description: "The theorem sounds forbidding. It says that one way of measuring can be converted into another."
 topics: [maths, machine learning]
 featured: true
+weight: 2
 ---
 
 Suppose two people measure the same things in different currencies. If you know the exchange rate, you only need one set of prices. The Radon–Nikodym theorem says the same is true of measures, with one twist: the rate can vary from place to place.
