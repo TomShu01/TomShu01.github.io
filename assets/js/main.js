@@ -6,13 +6,6 @@ document.getElementById("theme").addEventListener("click", () => {
   try { localStorage.setItem("theme", root.dataset.theme); } catch {}
 });
 
-// Homepage tiles: flip under the pointer. Touch taps flip too.
-const flip = (e) => e.target.closest?.(".tile")?.classList.toggle("on");
-const play = document.getElementById("play");
-play?.addEventListener("click", flip);
-play?.querySelectorAll(".tile").forEach((t) =>
-  t.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") t.classList.toggle("on"); }));
-
 // Search
 const dlg = document.getElementById("search");
 const input = dlg.querySelector("input"), list = dlg.querySelector("ul"), status = dlg.querySelector("p");

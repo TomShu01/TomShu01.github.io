@@ -1,7 +1,7 @@
 {{- $key := . | default "x" | lower -}}
 {{- $c := index site.Params.topicColors $key -}}
 {{- if not $c -}}
-  {{- $palette := slice "green" "blue" "plum" "orange" -}}
+  {{- $palette := slice "green" "blue" "red" "gold" -}}
   {{- $c = index $palette (mod (hash.FNV32a $key) 4) -}}
 {{- end -}}
 {{- return $c -}}

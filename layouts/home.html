@@ -5,7 +5,7 @@
     <div class="lede">{{ .Content }}</div>
     <p class="links">{{ range site.Params.links }}<a href="{{ .url | safeURL }}" rel="me">{{ .name }}</a>{{ end }}</p>
   </div>
-  <div class="art" id="play">{{ partial "tiles.html" (dict "seed" (.Params.pattern | default site.Title) "cols" 9 "rows" 8 "live" true) }}</div>
+  <div class="art"><div class="paper key"></div><div class="paper"></div><div class="paper key"></div></div>
 </section>
 
 {{ $featured := first 3 (where site.RegularPages "Params.featured" true) }}

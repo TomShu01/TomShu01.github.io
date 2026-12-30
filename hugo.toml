@@ -19,11 +19,11 @@ summaryLength = 30
   #   name = "Email"
   #   url = "mailto:..."
 
-  # Optional: fix the colour of a topic (green, blue, plum, orange).
+  # Optional: fix the colour of a topic (green, blue, red, gold).
   # Topics not listed here get a colour automatically.
   [params.topicColors]
     maths = "blue"
-    software = "orange"
+    software = "gold"
     "machine learning" = "green"
 
 [taxonomies]

@@ -53,10 +53,14 @@ A page dated in the future stays hidden until the site is next built after that 
 
 ## Colours
 
-A wiki folder's colour is set in its `_index.md`. Other pages take the colour of their first topic, set in `hugo.toml` under `[params.topicColors]`. Any page can override this with `color: plum`. The colours themselves are at the top of `assets/css/main.css`.
+A wiki folder's colour is set in its `_index.md`. Other pages take the colour of their first topic, set in `hugo.toml` under `[params.topicColors]`. Any page can override this with `color: red`. The colours themselves are at the top of `assets/css/main.css`.
 
 ## Publishing
 
 Pushing to `main` builds and publishes the site through `.github/workflows/deploy.yml`. This needs one setting, once: on GitHub, **Settings → Pages → Source → GitHub Actions**.
 
 `static/og.png` is the picture shown when someone shares a link to the site.
+
+`static/headshot.jpg` is the photo on the About page, shown as a circle. To change it, replace the file; to remove it, delete the `photo:` line in `content/about.md`. Remove the photo's metadata first: phone photos usually record where they were taken.
+
+Each colour has its own wallpaper, stored in `static/patterns/`: green is roses, blue is fleurs-de-lis, red is pomegranates, gold is tracery. The homepage has its own: owls and roses on an olive branch (`wisdom.svg`) with a Greek key border (`key.svg`). The colours, patterns and font are set at the top of `assets/css/main.css`.

@@ -1,15 +1,20 @@
 ---
 title: "One tile, two ways to turn it"
 date: 2026-12-26
-description: "Every page here has its own pattern. They all come from a single square and a coin flip."
+description: "How a single square and a coin flip can fill a wall without ever repeating."
 topics: [maths, software]
 ---
 
-The patterns on this site look hand-drawn, but nobody drew them. Each one is built from a single square tile that can sit in one of two positions.
+Most wallpaper repeats. This kind need not: it is built from a single square tile that can sit in one of two positions.
 
 ## The tile
 
 Take a square and cut a quarter circle out of two opposite corners. Each arc is centred on its corner and has a radius of half the side, so it always meets an edge exactly at the midpoint.
+
+<figure>
+<svg viewBox="0 0 130 50" role="img" aria-label="The tile in its two positions. In the first, arcs cut off the top left and bottom right corners. In the second, they cut off the top right and bottom left."><g fill="none" stroke="currentColor"><path stroke-width=".6" d="M5 5h40v40H5zM85 5h40v40H85z"/><path stroke-width="2" d="M25 5A20 20 0 0 1 5 25M45 25A20 20 0 0 0 25 45M105 5A20 20 0 0 0 125 25M85 25A20 20 0 0 1 105 45"/></g></svg>
+<figcaption>The same tile, before and after a quarter turn.</figcaption>
+</figure>
 
 That is the whole trick. Because every arc ends at a midpoint, any tile lines up with any neighbour, whichever way each one is turned. The curves join up without anyone planning them.
 
@@ -21,11 +26,11 @@ Each tile has two positions, so a grid of \(m \times n\) tiles can be arranged i
 
 $$2^{mn}$$
 
-ways. The picture on the homepage is 9 tiles by 8, which gives
+ways. A modest panel, 9 tiles by 8, gives
 
 $$2^{72} \approx 4.7 \times 10^{21}$$
 
-possible pictures. Move your pointer over it and you are walking through them one flip at a time.
+possible pictures.
 
 ## Why two colours are enough
 
@@ -35,14 +40,14 @@ Now colour the region around each corner by its label. Flipping a tile either jo
 
 ## Choosing the coin flips
 
-The flips come from the page’s own address. The site runs the address through a hash function, which turns any text into a long, scrambled number, and reads one digit per tile:
+A real coin works, but you can never get the same wall twice. To make a pattern repeatable, run any piece of text through a hash function, which turns it into a long, scrambled number, and read one digit per tile:
 
 ```python
 from hashlib import sha256
 
-def flips(address, tiles):
-    digits = sha256(address.encode()).hexdigest()
+def flips(text, tiles):
+    digits = sha256(text.encode()).hexdigest()
     return [int(d, 16) >= 8 for d in digits[:tiles]]
 ```
 
-The same address always gives the same picture, so each page keeps its own pattern for good.
+The same text always gives the same picture. One hash has 64 digits, so a panel larger than 64 tiles needs a second.

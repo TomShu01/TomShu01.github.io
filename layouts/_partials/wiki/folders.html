@@ -3,7 +3,7 @@
   {{- $notes := partial "wiki/flat.html" . -}}
   {{- if $notes }}
   <article class="folder {{ partial "color.html" . }}">
-    <div class="art">{{ partial "tiles.html" (dict "seed" .RelPermalink "cols" 10 "rows" 3) }}</div>
+    <div class="art paper"></div>
     <div class="body">
       <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
       {{ with .Description }}<p>{{ . }}</p>{{ end }}
