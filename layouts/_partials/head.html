@@ -20,3 +20,4 @@
 {{ with resources.Get "css/main.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
 {{ if .Store.Get "math" }}<link rel="stylesheet" href="{{ "katex/katex.min.css" | relURL }}">{{ end }}
 {{ with resources.Get "js/main.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
+{{ if hugo.IsProduction }}{{ with site.Params.goatcounter }}<script data-goatcounter="{{ . }}/count" async src="https://gc.zgo.at/count.js"></script>{{ end }}{{ end }}

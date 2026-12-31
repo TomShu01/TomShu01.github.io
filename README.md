@@ -59,6 +59,8 @@ A wiki folder's colour is set in its `_index.md`. Other pages take the colour of
 
 Pushing to `main` builds and publishes the site through `.github/workflows/deploy.yml`. This needs one setting, once: on GitHub, **Settings → Pages → Source → GitHub Actions**.
 
+Visits are counted by [GoatCounter](https://www.goatcounter.com), at the address set as `goatcounter` in `hugo.toml`. Local previews are not counted.
+
 `static/og.png` is the picture shown when someone shares a link to the site.
 
 `static/headshot.jpg` is the photo on the About page, shown as a circle. To change it, replace the file; to remove it, delete the `photo:` line in `content/about.md`. Remove the photo's metadata first: phone photos usually record where they were taken.
