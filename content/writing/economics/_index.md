@@ -1,6 +1,6 @@
 ---
-title: "Mathematics"
-description: "Theorems, and the intuition that makes them stick."
+title: "Economics"
+description: "Measuring how the economy works."
 weight: 10
 cascade:
   params:

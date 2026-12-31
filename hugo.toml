@@ -25,6 +25,8 @@ summaryLength = 30
   # Optional: fix the colour of a topic (green, blue, red, gold).
   # Topics not listed here get a colour automatically.
   [params.topicColors]
+    economics = "blue"
+    finance = "green"
     maths = "blue"
     software = "gold"
     "machine learning" = "green"

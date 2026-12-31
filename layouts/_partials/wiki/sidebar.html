@@ -1,9 +1,9 @@
 {{- $root := .FirstSection -}}
 <div class="side" id="side">
-  <button type="button" aria-expanded="false" aria-controls="tree">Browse the {{ $root.Title | lower }}</button>
+  <button type="button" aria-expanded="false" aria-controls="tree">Browse by subject</button>
   <nav id="tree" aria-label="{{ $root.Title }}">
     <input type="search" placeholder="Filter by title" aria-label="Filter the list by title" autocomplete="off">
     <ul>{{ partial "wiki/tree.html" (dict "section" $root "here" . "depth" 0) }}</ul>
-    <p class="none" role="status" hidden>No titles match. Press / to search inside the notes.</p>
+    <p class="none" role="status" hidden>No titles match. Press / to search the full text.</p>
   </nav>
 </div>

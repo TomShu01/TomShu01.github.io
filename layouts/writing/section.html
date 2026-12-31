@@ -16,7 +16,7 @@
     {{ else }}
     <ul class="contents">
       {{ range .Pages }}{{ $n := len .RegularPagesRecursive }}{{ if or .IsPage $n }}
-      <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ if .IsSection }} <span>{{ $n }} {{ if eq $n 1 }}note{{ else }}notes{{ end }}</span>{{ end }}{{ with .Description }}<p>{{ . }}</p>{{ end }}</li>
+      <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ if .IsSection }} <span>{{ $n }} {{ if eq $n 1 }}page{{ else }}pages{{ end }}</span>{{ end }}{{ with .Description }}<p>{{ . }}</p>{{ end }}</li>
       {{ end }}{{ end }}
     </ul>
     {{ end }}

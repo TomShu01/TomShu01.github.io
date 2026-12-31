@@ -8,7 +8,19 @@
   <div class="art"><div class="paper key"></div><div class="paper"></div><div class="paper key"></div></div>
 </section>
 
+{{- /* Pages marked `featured: true` come first, then the newest writing, one per folder.
+       A numbered series is entered at its first part. */ -}}
 {{ $featured := first 3 (where site.RegularPages "Params.featured" true) }}
+{{ $folders := slice }}
+{{ range $featured }}{{ $folders = $folders | append .CurrentSection.RelPermalink }}{{ end }}
+{{ range (where site.RegularPages "Section" "writing").ByDate.Reverse }}
+  {{ if and (lt (len $featured) 3) (not (in $folders .CurrentSection.RelPermalink)) }}
+    {{ $page := . }}
+    {{ if gt .Weight 0 }}{{ $page = index .CurrentSection.RegularPages 0 }}{{ end }}
+    {{ $featured = $featured | append $page }}
+    {{ $folders = $folders | append .CurrentSection.RelPermalink }}
+  {{ end }}
+{{ end }}
 {{ with $featured }}
 <section class="block">
   <h2>Start here</h2>
@@ -17,12 +29,12 @@
 {{ end }}
 
 {{ range .Sections.ByWeight }}
-  {{ if eq .Params.view "wiki" }}
+  {{ if eq .Params.view "folders" }}
     {{ if .RegularPagesRecursive }}
 <section class="block">
   <div class="blockhead">
     <h2>{{ .Title }}</h2>
-    <a href="{{ .RelPermalink }}">Open the {{ .Title | lower }}</a>
+    <a href="{{ .RelPermalink }}">Browse all</a>
   </div>
   {{ partial "wiki/folders.html" . }}
 </section>

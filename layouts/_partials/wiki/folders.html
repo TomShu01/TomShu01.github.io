@@ -9,7 +9,7 @@
       {{ with .Description }}<p>{{ . }}</p>{{ end }}
       <ul>
         {{ range first 3 $notes }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
-        {{ if gt (len $notes) 3 }}<li><a href="{{ .RelPermalink }}">All {{ len $notes }} notes</a></li>{{ end }}
+        {{ if gt (len $notes) 3 }}<li><a href="{{ .RelPermalink }}">All {{ len $notes }} pages</a></li>{{ end }}
       </ul>
     </div>
   </article>
