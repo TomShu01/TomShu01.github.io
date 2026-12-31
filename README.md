@@ -63,4 +63,6 @@ Pushing to `main` builds and publishes the site through `.github/workflows/deplo
 
 `static/headshot.jpg` is the photo on the About page, shown as a circle. To change it, replace the file; to remove it, delete the `photo:` line in `content/about.md`. Remove the photo's metadata first: phone photos usually record where they were taken.
 
-Each colour has its own wallpaper, stored in `static/patterns/`: green is roses, blue is fleurs-de-lis, red is pomegranates, gold is tracery. The homepage has its own: owls and roses on an olive branch (`wisdom.svg`) with a Greek key border (`key.svg`). The colours, patterns and font are set at the top of `assets/css/main.css`.
+Each colour has its own wallpaper, stored in `static/patterns/`: green is roses, blue is Greek palmettes, red is pomegranates, gold is tracery. The homepage has its own: owls and roses on an olive branch (`wisdom.svg`) with a Greek key border (`key.svg`). The colours, patterns and font are set at the top of `assets/css/main.css`.
+
+The rose crest beside the site name is `static/crest.svg`. The browser tab uses a simpler drawing of it (`favicon.svg`, with `favicon.ico` for older browsers), and phone home screens use `apple-touch-icon.png`.

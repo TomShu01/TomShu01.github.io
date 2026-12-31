@@ -3,7 +3,7 @@
 
 /* ---- Colours and font. Change the site's look here. ---- */
 :root {
-  --bg: #fdfcfa; --raise: #fff; --ink: #1c1a18; --soft: #5c564e; --line: #ded8cc; --link: #7a1626; --mark: #d3a3a3;
+  --bg: #fdfcfa; --raise: #fff; --ink: #1c1a18; --soft: #5c564e; --line: #ded8cc; --link: #7a1626; --mark: #d3a3a3; --crest: #b08430;
   --text: "STIX Two", "Times New Roman", Times, serif;
   --mono: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
   --pad: clamp(1.25rem, 5vw, 4rem);
@@ -16,9 +16,9 @@
 .gold { --t0: #7a4a12; --t1: #e3b965; --paper: url(/patterns/tracery.svg); --pw: 180px; --ph: 180px; }
 
 @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) {
-  --bg: #15161a; --raise: #1d1f25; --ink: #ebe7df; --soft: #b0a99c; --line: #35363c; --link: #dfbd8c; --mark: #7d6440; color-scheme: dark; } }
+  --bg: #15161a; --raise: #1d1f25; --ink: #ebe7df; --soft: #b0a99c; --line: #35363c; --link: #dfbd8c; --mark: #7d6440; --crest: #dcc08a; color-scheme: dark; } }
 :root[data-theme=dark] {
-  --bg: #15161a; --raise: #1d1f25; --ink: #ebe7df; --soft: #b0a99c; --line: #35363c; --link: #dfbd8c; --mark: #7d6440; color-scheme: dark; }
+  --bg: #15161a; --raise: #1d1f25; --ink: #ebe7df; --soft: #b0a99c; --line: #35363c; --link: #dfbd8c; --mark: #7d6440; --crest: #dcc08a; color-scheme: dark; }
 
 /* The pattern files are stencils: the ground shows through wherever they are empty. */
 .paper { position: relative; background: var(--t0); --zoom: .5; }
@@ -41,7 +41,7 @@ a:hover { text-decoration-color: currentColor; }
 .top, main, .foot { max-width: 80rem; margin-inline: auto; padding-inline: var(--pad); }
 .top { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.75rem; padding-block: 1.25rem; font-family: var(--text); font-size: 1.0625rem; }
 .brand { display: flex; align-items: center; gap: .65rem; margin-right: auto; font-weight: 600; font-size: 1.25rem; color: var(--ink); text-decoration: none; }
-.brand img { display: block; }
+.crest { width: 2.75rem; height: 2.75rem; background: var(--crest); forced-color-adjust: none; -webkit-mask: url(/crest.svg) center / contain no-repeat; mask: url(/crest.svg) center / contain no-repeat; }
 .top nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .top nav a { color: var(--ink); text-decoration-color: transparent; padding-block: .5rem; }
 .top nav a:hover, .top nav a[aria-current] { text-decoration-color: var(--mark); }
